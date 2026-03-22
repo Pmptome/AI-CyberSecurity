@@ -1,0 +1,172 @@
+{
+  "scenarios": [
+    {
+      "id": 1,
+      "title": "Failed Login Attempt",
+      "data": {
+        "source_ip": "192.168.1.5",
+        "event": "FAILED_LOGIN",
+        "details": "Attempt 3 of 5",
+        "timestamp": "2026-03-22T10:15:23"
+      },
+      "category": "network_attack",
+      "correct_answer": "suspicious",
+      "concept": "Brute Force Attack",
+      "concept_definition": "When someone tries many passwords repeatedly to break into an account."
+    },
+    {
+      "id": 2,
+      "title": "Normal Web Browsing",
+      "data": {
+        "source_ip": "10.0.0.15",
+        "event": "GET /index.html",
+        "details": "HTTP 200 OK",
+        "timestamp": "2026-03-22T10:16:45"
+      },
+      "category": "normal_traffic",
+      "correct_answer": "normal",
+      "concept": "HTTP Request",
+      "concept_definition": "A standard way for web browsers to ask servers for web pages."
+    },
+    {
+      "id": 3,
+      "title": "Multiple Rapid Requests",
+      "data": {
+        "source_ip": "172.16.0.8",
+        "event": "MULTIPLE_REQUESTS",
+        "details": "50 requests in 2 seconds",
+        "timestamp": "2026-03-22T10:17:12"
+      },
+      "category": "network_attack",
+      "correct_answer": "attack",
+      "concept": "DDoS Attack",
+      "concept_definition": "Overwhelming a server with too many requests to make it crash or slow down."
+    },
+    {
+      "id": 4,
+      "title": "Admin Page Access Attempt",
+      "data": {
+        "source_ip": "192.168.1.100",
+        "event": "GET /admin/config.php",
+        "details": "HTTP 403 Forbidden",
+        "timestamp": "2026-03-22T10:18:30"
+      },
+      "category": "web_vulnerability",
+      "correct_answer": "suspicious",
+      "concept": "Directory Traversal",
+      "concept_definition": "Trying to access restricted files or folders that you shouldn't be able to see."
+    },
+    {
+      "id": 5,
+      "title": "SQL Query in URL",
+      "data": {
+        "source_ip": "10.0.0.50",
+        "event": "GET /users?id=1' OR '1'='1",
+        "details": "Suspicious query pattern",
+        "timestamp": "2026-03-22T10:19:05"
+      },
+      "category": "web_vulnerability",
+      "correct_answer": "attack",
+      "concept": "SQL Injection",
+      "concept_definition": "Tricking a database into revealing secret information by typing special code in a web address."
+    },
+    {
+      "id": 6,
+      "title": "Regular User Login",
+      "data": {
+        "source_ip": "192.168.1.20",
+        "event": "LOGIN_SUCCESS",
+        "details": "User: john.doe",
+        "timestamp": "2026-03-22T10:20:00"
+      },
+      "category": "normal_traffic",
+      "correct_answer": "normal",
+      "concept": "Authentication",
+      "concept_definition": "Proving who you are by using a username and password."
+    },
+    {
+      "id": 7,
+      "title": "Port Scanning Activity",
+      "data": {
+        "source_ip": "172.16.0.25",
+        "event": "CONNECTION_ATTEMPT",
+        "details": "Ports 1-1000 scanned",
+        "timestamp": "2026-03-22T10:21:15"
+      },
+      "category": "network_attack",
+      "correct_answer": "attack",
+      "concept": "Port Scanning",
+      "concept_definition": "Checking many doors (ports) on a computer to find weak spots to break in."
+    },
+    {
+      "id": 8,
+      "title": "Image File Request",
+      "data": {
+        "source_ip": "10.0.0.30",
+        "event": "GET /images/logo.png",
+        "details": "HTTP 200 OK",
+        "timestamp": "2026-03-22T10:22:30"
+      },
+      "category": "normal_traffic",
+      "correct_answer": "normal",
+      "concept": "Static Resource",
+      "concept_definition": "Asking for files like images or stylesheets that don't change."
+    },
+    {
+      "id": 9,
+      "title": "Script Tag in Comment",
+      "data": {
+        "source_ip": "192.168.1.75",
+        "event": "POST /comment",
+        "details": "Body contains: <script>alert('XSS')</script>",
+        "timestamp": "2026-03-22T10:23:45"
+      },
+      "category": "web_vulnerability",
+      "correct_answer": "attack",
+      "concept": "XSS Attack",
+      "concept_definition": "Hiding malicious code in a website to steal information from other users."
+    },
+    {
+      "id": 10,
+      "title": "Password Reset Request",
+      "data": {
+        "source_ip": "10.0.0.45",
+        "event": "POST /password-reset",
+        "details": "Email: user@company.com",
+        "timestamp": "2026-03-22T10:24:00"
+      },
+      "category": "normal_traffic",
+      "correct_answer": "normal",
+      "concept": "Password Recovery",
+      "concept_definition": "A safe way to get back into your account when you forget your password."
+    },
+    {
+      "id": 11,
+      "title": "Unusual File Download",
+      "data": {
+        "source_ip": "172.16.0.50",
+        "event": "GET /temp/secret_dump.exe",
+        "details": "Executable file download",
+        "timestamp": "2026-03-22T10:25:15"
+      },
+      "category": "social_engineering",
+      "correct_answer": "attack",
+      "concept": "Malware Distribution",
+      "concept_definition": "Tricking people into downloading harmful software that can damage their computer."
+    },
+    {
+      "id": 12,
+      "title": "API Health Check",
+      "data": {
+        "source_ip": "10.0.0.1",
+        "event": "GET /api/health",
+        "details": "Monitoring service check",
+        "timestamp": "2026-03-22T10:26:30"
+      },
+      "category": "normal_traffic",
+      "correct_answer": "normal",
+      "concept": "Health Check Endpoint",
+      "concept_definition": "A way for systems to automatically check if a service is working properly."
+    }
+  ]
+}

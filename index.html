@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sentinel Learn - Cybersecurity Training</title>
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+    <div class="container">
+        <!-- Header -->
+        <header>
+            <div class="logo">
+                <span class="shield-icon">🛡️</span>
+                <h1>SENTINEL LEARN</h1>
+            </div>
+            <div class="score-display">
+                <span class="score-label">SCORE:</span>
+                <span id="score" class="score-value">0</span>
+            </div>
+        </header>
+
+        <!-- Progress Bar -->
+        <div class="progress-container">
+            <div class="progress-bar">
+                <div id="progress-fill" class="progress-fill"></div>
+            </div>
+            <div class="progress-text">
+                Scenario <span id="current-scenario">0</span> of <span id="total-scenarios">12</span>
+            </div>
+        </div>
+
+        <!-- Main Scenario Card -->
+        <main id="main-content">
+            <div class="scenario-card">
+                <div class="card-header">
+                    <h2 id="scenario-title">Loading...</h2>
+                </div>
+                
+                <div class="scenario-data">
+                    <div class="data-row">
+                        <span class="data-label">SOURCE IP:</span>
+                        <span id="source-ip" class="data-value monospace"></span>
+                    </div>
+                    <div class="data-row">
+                        <span class="data-label">EVENT:</span>
+                        <span id="event-type" class="data-value monospace"></span>
+                    </div>
+                    <div class="data-row">
+                        <span class="data-label">DETAILS:</span>
+                        <span id="event-details" class="data-value monospace"></span>
+                    </div>
+                    <div class="data-row">
+                        <span class="data-label">TIMESTAMP:</span>
+                        <span id="timestamp" class="data-value monospace"></span>
+                    </div>
+                </div>
+
+                <!-- Think First Prompt -->
+                <div class="think-prompt">
+                    <p class="prompt-text">⚠️ THINK FIRST!</p>
+                    <p class="prompt-question">What do you think this is?</p>
+                </div>
+
+                <!-- Decision Buttons -->
+                <div class="button-container" id="decision-buttons">
+                    <button class="btn btn-normal" onclick="submitAnswer('normal')">
+                        <span class="btn-icon">✓</span> NORMAL
+                    </button>
+                    <button class="btn btn-suspicious" onclick="submitAnswer('suspicious')">
+                        <span class="btn-icon">?</span> SUSPICIOUS
+                    </button>
+                    <button class="btn btn-attack" onclick="submitAnswer('attack')">
+                        <span class="btn-icon">!</span> ATTACK
+                    </button>
+                </div>
+
+                <!-- Loading Indicator -->
+                <div id="loading" class="loading" style="display: none;">
+                    <div class="spinner"></div>
+                    <p>AI Teacher is analyzing...</p>
+                </div>
+            </div>
+        </main>
+
+        <!-- Feedback Section (hidden initially) -->
+        <div id="feedback-section" class="feedback-section" style="display: none;">
+            <div class="feedback-card">
+                <div class="feedback-header" id="feedback-header">
+                    <!-- Dynamic based on correct/incorrect -->
+                </div>
+
+                <div class="explanation-section">
+                    <h3>📚 AI Teacher Explanation:</h3>
+                    <div id="ai-explanation" class="explanation-text">
+                        <!-- AI explanation goes here -->
+                    </div>
+                </div>
+
+                <!-- Concept Card -->
+                <div class="concept-card">
+                    <div class="concept-title">💡 CONCEPT: <span id="concept-name"></span></div>
+                    <div class="concept-definition" id="concept-definition"></div>
+                </div>
+
+                <button class="btn btn-continue" onclick="continueToNext()">
+                    CONTINUE →
+                </button>
+            </div>
+        </div>
+
+        <!-- Review Section (hidden initially) -->
+        <div id="review-section" class="review-section" style="display: none;">
+            <div class="review-card">
+                <div class="review-header">
+                    <h2>🧠 MEMORY REVIEW</h2>
+                    <p>You've completed 3 scenarios! Time to reinforce your learning.</p>
+                </div>
+
+                <div class="review-question">
+                    <h3 id="review-question-text">What is...?</h3>
+                </div>
+
+                <div class="review-input">
+                    <textarea id="review-answer" placeholder="Type your answer here..." rows="3"></textarea>
+                </div>
+
+                <button class="btn btn-submit" onclick="submitReviewAnswer()">
+                    SUBMIT ANSWER
+                </button>
+
+                <div id="review-feedback" class="review-feedback" style="display: none;">
+                    <div id="review-feedback-content"></div>
+                </div>
+
+                <button id="review-continue-btn" class="btn btn-continue" onclick="continueAfterReview()" style="display: none;">
+                    CONTINUE TRAINING →
+                </button>
+            </div>
+        </div>
+
+        <!-- Footer -->
+        <footer>
+            <p>Sentinel Learn v1.0 | AI-Powered Cybersecurity Training</p>
+            <button class="btn btn-reset" onclick="resetGame()">↺ Reset Progress</button>
+        </footer>
+    </div>
+
+    <script src="/static/script.js"></script>
+</body>
+</html>
